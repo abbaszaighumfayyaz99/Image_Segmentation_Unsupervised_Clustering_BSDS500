@@ -1,0 +1,7 @@
+kmeans lam=0.0 | regions 5 | 0.34 s
+gmm    lam=0.0 | regions 5 | 0.10 s
+agglo  lam=0.0 | regions 5 | 0.36 s
+kmeans lam=1.0 | regions 5 | 0.12 s
+gmm    lam=1.0 | regions 5 | 0.23 s
+agglo  lam=1.0 | regions 5 | 0.22 s
+Saved: results/example_segmentation.png

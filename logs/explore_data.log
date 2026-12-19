@@ -1,0 +1,14 @@
+Images per split:
+split
+train    200
+val      100
+test     200
+
+Image sizes (height x width):
+321 x 481    348
+481 x 321    152
+
+Human annotations per image: min 4 | mean 5.4 | max 9
+Regions per annotation (median over images): min 2.0 | median 16.0 | max 91.0
+
+Saved: results/dataset_stats.csv, results/example_annotations.png

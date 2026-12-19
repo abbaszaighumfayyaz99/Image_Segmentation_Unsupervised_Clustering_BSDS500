@@ -1,0 +1,8 @@
+Effect of resizing the annotations by 0.5 (nearest neighbour):
+       annotations  regions_full  regions_half  pct_annotations_losing  lost_area_pct
+split                                                                                
+train         1087         20.73         19.28                   53.63         0.0019
+val            546         19.59         18.24                   52.20         0.0018
+test          1063         21.82         20.31                   55.03         0.0020
+
+Saved: results/resize_check.csv

@@ -1,0 +1,4 @@
+largest gain : image 49024, mean mIoU gain +0.133
+median gain  : image 253092, mean mIoU gain +0.023
+smallest gain: image 228076, mean mIoU gain -0.065
+Saved: results/test_position_effect.png

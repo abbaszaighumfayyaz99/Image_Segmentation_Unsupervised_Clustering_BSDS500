@@ -1,0 +1,6 @@
+Zip file: data/BSDS500_master.zip (168 MB)
+
+Split   images  annotations
+train      200          200
+val        100          100
+test       200          200

@@ -1,0 +1,17 @@
+
+Mean validation mIoU (best lambda for each method and k):
+method  agglo    gmm  kmeans
+k                           
+4       0.135  0.143   0.131
+8       0.151  0.163   0.149
+12      0.142  0.157   0.143
+16      0.131  0.144   0.127
+
+Chosen k (same for all methods): 8
+        lam   miou    ari     bf
+method                          
+agglo   2.0  0.151  0.305  0.443
+gmm     2.0  0.163  0.335  0.446
+kmeans  1.0  0.149  0.309  0.454
+
+Saved: splits/, results/validation_grid.csv, results/validation_curves.png, configs/hw3_config.json

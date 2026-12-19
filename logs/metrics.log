@@ -1,0 +1,4 @@
+human vs other humans : {'miou': 0.463, 'ari': 0.77, 'bf': 0.807, 'n_regions': 16, 'n_pieces': 16}
+kmeans lam=0.0         : {'miou': 0.149, 'ari': 0.329, 'bf': 0.484, 'n_regions': 5, 'n_pieces': 512}
+kmeans lam=1.0         : {'miou': 0.169, 'ari': 0.353, 'bf': 0.487, 'n_regions': 5, 'n_pieces': 368}
+label-invariant       : True

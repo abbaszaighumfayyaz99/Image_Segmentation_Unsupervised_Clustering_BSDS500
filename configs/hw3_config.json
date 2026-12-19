@@ -1,0 +1,64 @@
+{
+  "dataset": "BSDS500, official train/val/test splits (image IDs in splits/)",
+  "preprocessing": {
+    "resize_scale": 0.5,
+    "image_interpolation": "INTER_AREA",
+    "annotation_interpolation": "INTER_NEAREST",
+    "color_features": "CIELAB, standardized per image",
+    "position_features": "centered (x, y), one shared scale, multiplied by lambda"
+  },
+  "method_settings": {
+    "kmeans": "k-means++ init, n_init=4, stop at max_iter=300 or tol=1e-4, fitted on all pixels",
+    "gmm": "full covariance, k-means init, n_init=1, reg_covar=1e-6, stop at max_iter=100 or tol=1e-3, fitted on 10000 random pixels, every pixel gets its most likely component",
+    "agglo": "Ward linkage on 3000 random pixels (merging stops at k clusters), other pixels join the nearest cluster mean",
+    "labels_to_regions": "cluster id = region label (a region may consist of several connected pieces)"
+  },
+  "search_space": {
+    "k": [
+      4,
+      8,
+      12,
+      16
+    ],
+    "lambda": [
+      0.0,
+      0.5,
+      1.0,
+      2.0,
+      3.0,
+      4.0
+    ]
+  },
+  "selection": "mean validation mIoU; one k for all methods, lambda chosen per method",
+  "selected": {
+    "k": 8,
+    "lambda": {
+      "kmeans": 1.0,
+      "gmm": 2.0,
+      "agglo": 2.0
+    }
+  },
+  "metrics": {
+    "miou_matching": "one-to-one Hungarian matching, sum of matched IoU / max(#pred, #ref)",
+    "boundary_tolerance_px": 2,
+    "multiple_annotations": "each metric vs every human annotation, averaged per image"
+  },
+  "seeds": {
+    "python_random": 42,
+    "numpy": 42,
+    "sklearn_random_state": 42,
+    "pixel_sampling": "numpy default_rng(42)"
+  },
+  "nondeterminism": "k-means and agglomerative gave identical labels in a repeated run; GMM changed a few near-tie pixels (mean pieces per image changed by < 0.2, all scores identical to 3 decimals), due to multithreaded floating-point operations; runtimes depend on the machine and load",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.17.1",
+    "opencv-python": "4.10.0",
+    "pandas": "2.2.3",
+    "matplotlib": "3.9.4",
+    "platform": "macOS-26.7.3-x86_64-i386-64bit"
+  },
+  "validation_images": 100
+}
